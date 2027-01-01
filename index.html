@@ -196,7 +196,7 @@ footer small{display:block;font-size:15px;color:#b4c6e6;border-top:1px solid #ff
 
 <section id="contact" class="sec"><div class="in"><div class="l"><p class="tag">Contact me</p><h2>Let’s Work <b>Together</b></h2><p>Send me your website and the pages you want to rank. I’ll reply with a clear outreach plan.</p>
 <ul class="ways"><li><svg class="i" aria-hidden="true"><use href="#mail"/></svg><a href="mailto:shehzadhassanseoexpert@gmail.com">shehzadhassanseoexpert@gmail.com</a></li><li><svg class="i" aria-hidden="true"><use href="#chat"/></svg><a href="https://wa.me/923186767551">WhatsApp: +92 318 6767551</a></li><li><svg class="i" aria-hidden="true"><use href="#send"/></svg><a href="https://t.me/Digitalpersin">Telegram: @Digitalpersin</a></li><li><svg class="i" aria-hidden="true"><use href="#pin"/></svg>Pakistan</li><li><svg class="i" aria-hidden="true"><use href="#clock"/></svg>Mon – Sat, 9 AM – 6 PM (GMT+5)</li></ul></div>
-<form id="f" action="https://formsubmit.co/shehzadhassanseoexpert@gmail.com" method="POST"><input type="hidden" name="_subject" value="SEO outreach enquiry"><input type="hidden" name="_next" value="https://shehzadhassanseo.github.io/#contact"><label>Your name<input id="nm" name="name" autocomplete="name" required></label><label>Your email<input id="em" name="email" type="email" autocomplete="email" required></label><label>Your message<textarea id="ms" name="message" required></textarea></label><button class="btn">Send Message <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+<form id="f" action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="3ff332ce-c18c-4b64-8be2-740353382351"><input type="hidden" name="subject" value="SEO outreach enquiry"><label>Your name<input id="nm" name="name" autocomplete="name" required></label><label>Your email<input id="em" name="email" type="email" autocomplete="email" required></label><label>Your message<textarea id="ms" name="message" required></textarea></label><button class="btn">Send Message <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
 <p id="st" role="status" aria-live="polite"></p></form></div></section>
 </main>
 <footer class="dark"><div class="in"><div><a class="brand" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Shehzad Hassan</b><span>SEO Outreach Specialist</span></span></a><p>Building Authority. Driving Growth.</p></div>
@@ -212,6 +212,15 @@ $('sk').innerHTML=['Off-Page SEO','Link Building','Guest Posting','Niche Edits',
 const menu=o=>{$('nav').classList.toggle('on',o);$('mb').setAttribute('aria-expanded',o)};
 $('mb').onclick=()=>menu(!$('nav').classList.contains('on'));
 $('nav').onclick=e=>e.target.closest('a')&&menu(false);
+$('f').onsubmit=async e=>{e.preventDefault();
+const f=$('f'),btn=f.querySelector('button'),st=$('st');btn.disabled=true;st.textContent='Sending…';
+try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
+const d=await r.json();if(!d.success)throw 0;f.reset();st.textContent='Thank you, your message has been sent.'}
+catch{const t=`Hi Shehzad, I'm ${$('nm').value.trim()} (${$('em').value.trim()}).\n\n${$('ms').value.trim()}`;
+const a=document.createElement('a');a.className='btn';a.textContent='Send by email';
+a.href='mailto:shehzadhassanseoexpert@gmail.com?subject='+encodeURIComponent('SEO outreach enquiry')+'&body='+encodeURIComponent(t);
+st.textContent='The form could not send your message. ';st.append(document.createElement('br'),a)}
+btn.disabled=false};
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),ids=['nm','em','ms'];addEventListener('input',()=>h?.snapshot(()=>Object.fromEntries(ids.map(i=>[i,$(i).value]))));h?.ready(d=>ids.forEach(i=>{if(d?.[i]&&!$(i).value)$(i).value=d[i]}))</script>
 </body>
